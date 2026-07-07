@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Moon } from 'lucide-react';
+import { Building2, Moon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { navGroupsForRole } from '@/lib/rbac/nav';
 import { roleLabel } from '@/lib/rbac/labels';
@@ -48,10 +48,15 @@ export function SidebarInner({ user, institutionName, onNavigate }: SidebarProps
 
       <div className="border-b px-5 py-4">
         <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Institución</p>
-        <p className="mt-1 truncate text-sm font-medium text-sidebar-foreground">
-          {institutionName ?? '—'}
-        </p>
-        <p className="mt-0.5 text-xs text-muted-foreground">Rol: {roleLabel(user.role)}</p>
+        <div className="mt-1 flex items-center gap-2">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+            <Building2 className="h-3.5 w-3.5" aria-hidden />
+          </span>
+          <p className="truncate text-sm font-medium text-sidebar-foreground">
+            {institutionName ?? '—'}
+          </p>
+        </div>
+        <p className="mt-1.5 text-xs text-muted-foreground">Rol: {roleLabel(user.role)}</p>
       </div>
 
       <nav className="flex-1 space-y-6 px-3 py-4" aria-label="Main navigation">

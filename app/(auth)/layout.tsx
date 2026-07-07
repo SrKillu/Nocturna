@@ -28,23 +28,28 @@ export default async function AuthLayout({
   }
 
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-background to-accent/30 px-4 py-10">
+    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-background to-accent/30 px-4 py-10">
+      {/* Glow decorativo */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[720px] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl"
+      />
       <div className="absolute right-4 top-4">
         <ThemeToggle />
       </div>
       <Link
         href="/"
-        className="mb-8 flex items-center gap-2 text-sm font-semibold text-foreground"
+        className="relative mb-8 flex items-center gap-2 text-sm font-semibold text-foreground"
         aria-label="Ir al inicio"
       >
-        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
           <Moon className="h-4 w-4" aria-hidden />
         </span>
         <span className="text-base tracking-tight">Nocturna</span>
       </Link>
-      <div className="w-full max-w-md">{children}</div>
-      <p className="mt-8 text-center text-xs text-muted-foreground">
-        Al continuar aceptas nuestras condiciones de servicio y política de privacidad.
+      <div className="relative w-full max-w-lg">{children}</div>
+      <p className="relative mt-8 text-center text-xs text-muted-foreground">
+        Al continuar aceptás nuestras condiciones de servicio y política de privacidad.
       </p>
     </main>
   );
