@@ -40,5 +40,5 @@ Subir todo el contenido de esta carpeta a ChatGPT para revisión.
 - **Tipo:** UI/UX visual. **NO** toca Auth, middleware, RLS, Supabase, migraciones, permisos, rutas protegidas, ni active membership.
 - **Validaciones:** typecheck ✅ · lint ✅ · build (28.59 s) ✅ · tests unit (44/44) ✅.
 - **Rutas V2 solicitadas** (`/auth/v2-session`, `/v2/dashboard`) **NO existen** en el repo actual — se reporta y se remite a Codex (fase 5.2 del plan de integración).
-- **Requiere revisión de Codex:** NO (para este batch). Codex retiene las tareas V2 estructurales.
-- **Recomendación:** aprobar y mergear.
+- **Requiere revisión de Codex:** **SÍ** (por protocolo permanente: todo cambio de Emergent va a Codex antes del merge). Codex retiene además las tareas V2 estructurales.
+- **Recomendación:** enviar a Codex para auditoría; sin merge hasta aprobación humana explícita.

@@ -113,16 +113,16 @@ Nota: no se pudieron tomar screenshots del `/dashboard` autenticado porque las c
 
 ## Requiere revisión de Codex
 
-**Sí — pero no de esta PR concreta.** Los cambios aquí son puramente cosméticos y no tocan superficie de seguridad. Codex no necesita auditar este batch.
+**Sí — por protocolo permanente.** Bajo el protocolo Nocturna, todo cambio hecho por Emergent debe pasar por Codex antes del merge, aunque el batch sea UI pura. Este batch queda listo para auditoría de Codex.
 
-Sin embargo, **Codex sí queda con dos pendientes derivados del diagnóstico** (no ejecutados aquí):
+Codex retiene además dos pendientes derivados del diagnóstico (no ejecutados aquí):
 
 1. **Rutas V2 inexistentes** — `/auth/v2-session` y `/v2/dashboard`. Implementación corresponde a Codex según fase 5.2 del plan de integración.
-2. **Bug preexistente de `/signup`, `/auth/register`, `/auth/pending`** — aquí se corrigió la parte visual (logo duplicado). Si Codex reescribe estas rutas para V2, debe respetar el patrón "el layout auth aporta el header, cada page devuelve sólo el Card".
+2. **Patrón de layout auth** — al reescribir estas rutas para V2, Codex debe respetar el patrón "el layout auth aporta el header, cada page devuelve sólo el Card" (corregido en este batch para las tres rutas afectadas).
 
 ## Recomendación
 
-**Aprobar y mergear** este batch tal como está. Aporta valor visible para la demo con directores y no introduce ningún riesgo de arquitectura.
+**Enviar a Codex para revisión.** Tras la auditoría de Codex y aprobación humana explícita de Christopher, se puede proceder al merge manual.
 
 Después de este merge, se recomienda continuar con:
 
