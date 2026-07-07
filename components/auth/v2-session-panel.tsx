@@ -2,7 +2,15 @@
 
 import { useEffect, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { AlertCircle, CheckCircle2, Loader2, LogOut, Moon, ShieldCheck } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowRight,
+  CheckCircle2,
+  Loader2,
+  LogOut,
+  Moon,
+  ShieldCheck,
+} from 'lucide-react';
 import { toast } from 'sonner';
 
 import { apiFetch } from '@/lib/api/client';
@@ -96,6 +104,7 @@ export function V2SessionPanel({ session }: V2SessionPanelProps) {
   const router = useRouter();
   const [activeId, setActiveId] = useState(session.activeMembership?.membershipId ?? null);
   const [isPending, startTransition] = useTransition();
+  const canContinue = Boolean(activeId);
   const activeMemberships = session.memberships.filter(
     (membership) =>
       membership.status === 'active' &&
@@ -129,6 +138,10 @@ export function V2SessionPanel({ session }: V2SessionPanelProps) {
 
   async function logout(): Promise<void> {
     await logoutAndReturnToLogin(router);
+  }
+
+  function continueToDashboard(): void {
+    router.push('/v2/dashboard');
   }
 
   return (
@@ -183,6 +196,21 @@ export function V2SessionPanel({ session }: V2SessionPanelProps) {
                     }
                   )}
                 </div>
+              </div>
+            ) : null}
+
+            {canContinue ? (
+              <div className="flex flex-col gap-2 rounded-md border border-primary/20 bg-primary/5 p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="text-sm font-medium">Tu contexto institucional está activo.</p>
+                  <p className="text-xs text-muted-foreground">
+                    Podés continuar al dashboard con esta institución.
+                  </p>
+                </div>
+                <Button type="button" onClick={continueToDashboard}>
+                  Continuar al dashboard
+                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
+                </Button>
               </div>
             ) : null}
 
