@@ -188,10 +188,10 @@ export function JoinInstitutionPanel({ role }: Props) {
               <Sparkles className="h-4 w-4" aria-hidden />
             </span>
             <div>
-              <CardTitle className="text-lg">¡Bienvenido a Nocturna!</CardTitle>
+              <CardTitle className="text-lg">¡Bienvenido·a a Nocturna!</CardTitle>
               <CardDescription>
-                Aún no perteneces a ninguna institución. Pegá el código de
-                invitación que recibiste para empezar.
+                Todavía no formás parte de ninguna institución. Pegá el código
+                de la invitación que recibiste para empezar.
               </CardDescription>
             </div>
           </div>

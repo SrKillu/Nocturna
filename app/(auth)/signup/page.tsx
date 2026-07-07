@@ -8,9 +8,7 @@ import { createClient } from '@/lib/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Moon } from 'lucide-react';
 
 export default function SignupPage() {
   const router = useRouter();
@@ -62,95 +60,87 @@ export default function SignupPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gradient-to-b from-background to-accent/30 px-4 py-10">
-      <div className="w-full max-w-lg">
-        <Link href="/" className="mb-6 flex items-center justify-center gap-2 text-sm font-semibold">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Moon className="h-4 w-4" />
-          </span>
-          Nocturna
-        </Link>
-        <Card>
-          <CardHeader>
-            <CardTitle>Crea tu institución</CardTitle>
-            <CardDescription>
-              Tú serás el administrador inicial. Podrás invitar profesores y estudiantes después.
-            </CardDescription>
-          </CardHeader>
-          <form onSubmit={handleSubmit}>
-            <CardContent className="space-y-4">
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <div className="space-y-2">
-                  <Label htmlFor="institutionName">Nombre de la institución</Label>
-                  <Input
-                    id="institutionName"
-                    required
-                    minLength={2}
-                    value={form.institutionName}
-                    onChange={(e) => update('institutionName', e.target.value)}
-                    placeholder="Colegio Santa Ana"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="institutionSlug">Identificador</Label>
-                  <Input
-                    id="institutionSlug"
-                    required
-                    minLength={3}
-                    pattern="[a-z0-9-]+"
-                    value={form.institutionSlug}
-                    onChange={(e) => update('institutionSlug', e.target.value.toLowerCase())}
-                    placeholder="santa-ana"
-                  />
-                </div>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="adminFullName">Tu nombre completo</Label>
-                <Input
-                  id="adminFullName"
-                  required
-                  minLength={2}
-                  value={form.adminFullName}
-                  onChange={(e) => update('adminFullName', e.target.value)}
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="adminEmail">Correo del administrador</Label>
-                <Input
-                  id="adminEmail"
-                  type="email"
-                  required
-                  value={form.adminEmail}
-                  onChange={(e) => update('adminEmail', e.target.value)}
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="adminPassword">Contraseña</Label>
-                <Input
-                  id="adminPassword"
-                  type="password"
-                  required
-                  minLength={8}
-                  value={form.adminPassword}
-                  onChange={(e) => update('adminPassword', e.target.value)}
-                />
-                <p className="text-xs text-muted-foreground">Mínimo 8 caracteres.</p>
-              </div>
-            </CardContent>
-            <CardFooter className="flex flex-col gap-3">
-              <Button type="submit" className="w-full" disabled={loading}>
-                {loading ? 'Creando…' : 'Crear institución'}
-              </Button>
-              <p className="text-center text-sm text-muted-foreground">
-                ¿Ya tienes cuenta?{' '}
-                <Link href="/login" className="font-medium text-primary hover:underline">
-                  Inicia sesión
-                </Link>
-              </p>
-            </CardFooter>
-          </form>
-        </Card>
-      </div>
-    </main>
+    <Card>
+      <CardHeader>
+        <CardTitle>Crear tu institución</CardTitle>
+        <CardDescription>
+          Vas a ser el administrador inicial. Después vas a poder invitar profesores y estudiantes.
+        </CardDescription>
+      </CardHeader>
+      <form onSubmit={handleSubmit}>
+        <CardContent className="space-y-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="space-y-2">
+              <Label htmlFor="institutionName">Nombre de la institución</Label>
+              <Input
+                id="institutionName"
+                required
+                minLength={2}
+                value={form.institutionName}
+                onChange={(e) => update('institutionName', e.target.value)}
+                placeholder="Colegio Santa Ana"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="institutionSlug">Identificador corto</Label>
+              <Input
+                id="institutionSlug"
+                required
+                minLength={3}
+                pattern="[a-z0-9-]+"
+                value={form.institutionSlug}
+                onChange={(e) => update('institutionSlug', e.target.value.toLowerCase())}
+                placeholder="santa-ana"
+              />
+            </div>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="adminFullName">Tu nombre completo</Label>
+            <Input
+              id="adminFullName"
+              required
+              minLength={2}
+              value={form.adminFullName}
+              onChange={(e) => update('adminFullName', e.target.value)}
+              placeholder="Ada Admin"
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="adminEmail">Correo del administrador</Label>
+            <Input
+              id="adminEmail"
+              type="email"
+              required
+              value={form.adminEmail}
+              onChange={(e) => update('adminEmail', e.target.value)}
+              placeholder="admin@tu-institucion.edu"
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="adminPassword">Contraseña</Label>
+            <Input
+              id="adminPassword"
+              type="password"
+              required
+              minLength={8}
+              value={form.adminPassword}
+              onChange={(e) => update('adminPassword', e.target.value)}
+            />
+            <p className="text-xs text-muted-foreground">Mínimo 8 caracteres.</p>
+          </div>
+        </CardContent>
+        <CardFooter className="flex flex-col gap-3">
+          <Button type="submit" className="w-full" disabled={loading}>
+            {loading ? 'Creando…' : 'Crear institución'}
+          </Button>
+          <p className="text-center text-sm text-muted-foreground">
+            ¿Ya tenés cuenta?{' '}
+            <Link href="/login" className="font-medium text-primary hover:underline">
+              Iniciar sesión
+            </Link>
+          </p>
+        </CardFooter>
+      </form>
+    </Card>
   );
 }
