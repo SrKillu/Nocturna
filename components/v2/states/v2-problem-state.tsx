@@ -73,7 +73,7 @@ export function V2ProblemState({ code }: V2ProblemStateProps) {
           </span>
           <div>
             <p className="font-semibold">Nocturna</p>
-            <p className="text-sm text-muted-foreground">Espacio institucional V2</p>
+            <p className="text-sm text-muted-foreground">Espacio institucional</p>
           </div>
         </div>
 

@@ -29,7 +29,7 @@ export function V2MobileSidebar({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="left" className="w-72 bg-sidebar p-0">
         <SheetHeader className="sr-only">
-          <SheetTitle>Navegación Nocturna V2</SheetTitle>
+          <SheetTitle>Navegación Nocturna</SheetTitle>
           <SheetDescription>Accede a las secciones disponibles.</SheetDescription>
         </SheetHeader>
         <V2SidebarContent
