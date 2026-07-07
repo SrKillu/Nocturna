@@ -4,7 +4,7 @@ import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { toast } from 'sonner';
-import { Loader2, Moon, Ticket, UserRound, GraduationCap } from 'lucide-react';
+import { Loader2, Ticket, UserRound, GraduationCap } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { apiFetch } from '@/lib/api/client';
 import { Button } from '@/components/ui/button';
@@ -206,26 +206,15 @@ function RegisterPageInner() {
   const hasToken = !!effectiveToken;
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gradient-to-b from-background to-accent/30 px-4 py-10">
-      <div className="w-full max-w-lg">
-        <Link
-          href="/"
-          className="mb-6 flex items-center justify-center gap-2 text-sm font-semibold"
-        >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Moon className="h-4 w-4" />
-          </span>
-          Nocturna
-        </Link>
-        <Card>
-          <CardHeader>
-            <CardTitle>Crear cuenta</CardTitle>
-            <CardDescription>
-              {hasToken
-                ? 'Completá tus datos para aceptar la invitación.'
-                : 'Uníte como estudiante o profesor. Si tenés un código de invitación, pegálo abajo.'}
-            </CardDescription>
-          </CardHeader>
+    <Card>
+        <CardHeader>
+          <CardTitle>Crear cuenta</CardTitle>
+          <CardDescription>
+            {hasToken
+              ? 'Completá tus datos para aceptar la invitación.'
+              : 'Uníte como estudiante o profesor. Si tenés un código de invitación, pegálo abajo.'}
+          </CardDescription>
+        </CardHeader>
           <form onSubmit={submit}>
             <CardContent className="space-y-4">
               <div className="space-y-2">
@@ -339,8 +328,6 @@ function RegisterPageInner() {
             </CardFooter>
           </form>
         </Card>
-      </div>
-    </main>
   );
 }
 

@@ -1,10 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
-import { Loader2, Moon, Ticket } from 'lucide-react';
+import { Loader2, Ticket } from 'lucide-react';
 import { apiFetch } from '@/lib/api/client';
 import { createClient } from '@/lib/supabase/client';
 import { Button } from '@/components/ui/button';
@@ -73,22 +72,11 @@ export default function PendingPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gradient-to-b from-background to-accent/30 px-4 py-10">
-      <div className="w-full max-w-md">
-        <Link
-          href="/"
-          className="mb-6 flex items-center justify-center gap-2 text-sm font-semibold"
-        >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Moon className="h-4 w-4" />
-          </span>
-          Nocturna
-        </Link>
-        <Card>
+    <Card>
           <CardHeader>
             <CardTitle>Necesitás una invitación</CardTitle>
             <CardDescription>
-              Tu cuenta está lista pero todavía no pertenecés a ninguna institución.
+              Tu cuenta está lista pero todavía no formás parte de ninguna institución.
               Pegá el código de la invitación que recibiste para continuar.
             </CardDescription>
           </CardHeader>
@@ -131,7 +119,5 @@ export default function PendingPage() {
             </CardFooter>
           </form>
         </Card>
-      </div>
-    </main>
   );
 }
